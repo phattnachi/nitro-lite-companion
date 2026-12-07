@@ -1,0 +1,33 @@
+name: Build and Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Build NitroLiteCompanion.exe
+        shell: pwsh
+        run: |
+          powershell -ExecutionPolicy Bypass -File .\build.ps1
+          if (-not (Test-Path .\NitroLiteCompanion.exe)) {
+            throw "Build output NitroLiteCompanion.exe not found"
+          }
+
+      - name: Create GitHub Release & Upload EXE
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${{ github.ref_name }}" .\NitroLiteCompanion.exe `
+            --title "Nitro Lite Companion ${{ github.ref_name }}" `
+            --notes "## Nitro Lite Companion ${{ github.ref_name }}`n`nLightweight native Windows 11 companion utility for **Acer Nitro Lite 16 (NL16-71G)**.`n`n### Highlights`n- Real-time CPU / GPU / System circular temperature gauges + live System Tray temp icon`n- Performance & Quiet modes (Turbo Boost + customizable Max CPU % sliders)`n- 80% Battery Charge Limit (Acer BatteryControl WMI)`n- Game Auto-Switch + Per-Game GPU Switcher (Intel UHD / RTX 3050)`n- Global Hotkeys (Ctrl+Alt+1 / 2 / 3) & Start with Windows`n`n### How to Use`nDownload **NitroLiteCompanion.exe** below and double-click to run (Administrator UAC prompt required for Acer WMI)."
