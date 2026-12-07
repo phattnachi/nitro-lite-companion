@@ -270,7 +270,7 @@ namespace NitroLiteCompanion
 
         public AddGameDialog()
         {
-            Title = "Add Game Profile";
+            Title = L.T("dlg_title");
             Width = 370;
             SizeToContent = SizeToContent.Height;
             WindowStartupLocation = WindowStartupLocation.CenterScreen;
@@ -283,16 +283,16 @@ namespace NitroLiteCompanion
 
             root.Children.Add(new TextBlock
             {
-                Text = "เพิ่มกฎสลับโหมดอัตโนมัติ",
+                Text = L.T("dlg_title"),
                 FontSize = 15,
                 FontWeight = FontWeights.Bold,
                 Foreground = UiHelpers.BrushHex("#F8FAFC"),
                 Margin = new Thickness(0, 0, 0, 12)
             });
 
-            root.Children.Add(MakeLabel("เลือกจากโปรแกรมที่กำลังเปิดอยู่:"));
+            root.Children.Add(MakeLabel(L.T("dlg_pick_running")));
             _runningCombo = new System.Windows.Controls.ComboBox { Margin = new Thickness(0, 4, 0, 10), Padding = new Thickness(8, 6, 8, 6) };
-            _runningCombo.Items.Add("-- เลือกโปรแกรมที่เปิดอยู่ --");
+            _runningCombo.Items.Add(L.T("dlg_pick_placeholder"));
             foreach (string exe in GameWatcher.ListRunningUserExes())
             {
                 _runningCombo.Items.Add(exe);
@@ -311,9 +311,9 @@ namespace NitroLiteCompanion
             };
             root.Children.Add(_runningCombo);
 
-            root.Children.Add(MakeLabel("ชื่อไฟล์เกม (.exe):"));
+            root.Children.Add(MakeLabel(L.T("dlg_exe")));
             DockPanel exeRow = new DockPanel { Margin = new Thickness(0, 4, 0, 10) };
-            System.Windows.Controls.Button browseBtn = MakeBtn("เลือกไฟล์...", "#1E222B", "#F8FAFC");
+            System.Windows.Controls.Button browseBtn = MakeBtn(L.T("dlg_browse"), "#1E222B", "#F8FAFC");
             browseBtn.Margin = new Thickness(8, 0, 0, 0);
             DockPanel.SetDock(browseBtn, Dock.Right);
             browseBtn.Click += delegate
@@ -333,23 +333,23 @@ namespace NitroLiteCompanion
             exeRow.Children.Add(_exeBox);
             root.Children.Add(exeRow);
 
-            root.Children.Add(MakeLabel("ชื่อที่แสดง:"));
+            root.Children.Add(MakeLabel(L.T("dlg_name")));
             _nameBox = MakeTextBox();
             _nameBox.Margin = new Thickness(0, 4, 0, 10);
             root.Children.Add(_nameBox);
 
-            root.Children.Add(MakeLabel("เมื่อเปิดเกมนี้ ให้สลับเป็นโหมด:"));
+            root.Children.Add(MakeLabel(L.T("dlg_mode")));
             _modeCombo = new System.Windows.Controls.ComboBox { Margin = new Thickness(0, 4, 0, 16), Padding = new Thickness(8, 6, 8, 6) };
-            _modeCombo.Items.Add(new ComboBoxItem { Content = "เงียบ (Quiet)", Tag = "silent" });
-            _modeCombo.Items.Add(new ComboBoxItem { Content = "สมดุล (Balanced)", Tag = "balanced" });
-            _modeCombo.Items.Add(new ComboBoxItem { Content = "เกมหนัก (Gaming)", Tag = "gaming" });
+            _modeCombo.Items.Add(new ComboBoxItem { Content = L.T("mode_silent") + " (Quiet)", Tag = "silent" });
+            _modeCombo.Items.Add(new ComboBoxItem { Content = L.T("mode_balanced") + " (Balanced)", Tag = "balanced" });
+            _modeCombo.Items.Add(new ComboBoxItem { Content = L.T("mode_gaming") + " (Gaming)", Tag = "gaming" });
             _modeCombo.SelectedIndex = 0;
             root.Children.Add(_modeCombo);
 
             StackPanel btns = new StackPanel { Orientation = System.Windows.Controls.Orientation.Horizontal, HorizontalAlignment = System.Windows.HorizontalAlignment.Right };
-            System.Windows.Controls.Button cancelBtn = MakeBtn("ยกเลิก", "#1E222B", "#E2E8F0");
+            System.Windows.Controls.Button cancelBtn = MakeBtn(L.T("dlg_cancel"), "#1E222B", "#E2E8F0");
             cancelBtn.Click += delegate { DialogResult = false; Close(); };
-            System.Windows.Controls.Button saveBtn = MakeBtn("บันทึก", "#4ADE80", "#09090B");
+            System.Windows.Controls.Button saveBtn = MakeBtn(L.T("dlg_save"), "#4ADE80", "#09090B");
             saveBtn.FontWeight = FontWeights.Bold;
             saveBtn.Margin = new Thickness(8, 0, 0, 0);
             saveBtn.Click += delegate
@@ -493,6 +493,7 @@ namespace NitroLiteCompanion
         public MainWindow(bool startMinimized)
         {
             _cfg = ConfigManager.Load();
+            L.SetLanguage(_cfg.Language);
             _wmi = new AcerWmiController();
             _watcher = new GameWatcher();
 
@@ -566,7 +567,7 @@ namespace NitroLiteCompanion
                     if (!IsVisible && _tray != null)
                     {
                         _tray.ShowBalloonTip(1500, "Nitro Lite Companion",
-                            string.Format("สลับเป็นโหมด {0} (Max CPU {1}%)", p.LabelTh, p.MaxCpuPct),
+                            L.F("msg_mode_ok", p.LabelTh, p.MaxCpuPct),
                             Forms.ToolTipIcon.None);
                     }
                     handled = true;
@@ -726,7 +727,7 @@ namespace NitroLiteCompanion
             DockPanel subLine = new DockPanel { Margin = new Thickness(2, 0, 2, 10) };
             TextBlock liveLbl = new TextBlock
             {
-                Text = "Live monitoring",
+                Text = L.T("live_mon"),
                 FontSize = 11,
                 Foreground = UiHelpers.BrushHex("#94A3B8")
             };
@@ -774,7 +775,7 @@ namespace NitroLiteCompanion
             pmHeader.Children.Add(_modeTagLbl);
             pmHeader.Children.Add(new TextBlock
             {
-                Text = "Performance Mode",
+                Text = L.T("perf_mode"),
                 FontSize = 13,
                 FontWeight = FontWeights.Bold,
                 Foreground = UiHelpers.BrushHex("#F8FAFC")
@@ -790,7 +791,7 @@ namespace NitroLiteCompanion
             modeGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
 
             string[] keys = { "silent", "balanced", "gaming" };
-            string[] names = { "เงียบ", "สมดุล", "เกมหนัก" };
+            string[] names = { L.T("mode_silent"), L.T("mode_balanced"), L.T("mode_gaming") };
             string[] iconPaths = { ICON_LEAF, ICON_SCALE, ICON_BOLT };
 
             for (int i = 0; i < 3; i++)
@@ -837,13 +838,13 @@ namespace NitroLiteCompanion
             _turboValLbl = new TextBlock { Text = "Disabled", FontSize = 12, FontWeight = FontWeights.SemiBold, Foreground = UiHelpers.BrushHex("#E2E8F0") };
             DockPanel.SetDock(_turboValLbl, Dock.Right);
             r1.Children.Add(_turboValLbl);
-            r1.Children.Add(new TextBlock { Text = "Turbo Boost", FontSize = 12, Foreground = UiHelpers.BrushHex("#94A3B8") });
+            r1.Children.Add(new TextBlock { Text = L.T("turbo_boost"), FontSize = 12, Foreground = UiHelpers.BrushHex("#94A3B8") });
 
             DockPanel r2 = new DockPanel();
             _maxCpuValLbl = new TextBlock { Text = "75%", FontSize = 12, FontWeight = FontWeights.SemiBold, Foreground = UiHelpers.BrushHex("#E2E8F0") };
             DockPanel.SetDock(_maxCpuValLbl, Dock.Right);
             r2.Children.Add(_maxCpuValLbl);
-            r2.Children.Add(new TextBlock { Text = "Maximum CPU State", FontSize = 12, Foreground = UiHelpers.BrushHex("#94A3B8") });
+            r2.Children.Add(new TextBlock { Text = L.T("max_cpu"), FontSize = 12, Foreground = UiHelpers.BrushHex("#94A3B8") });
 
             specStack.Children.Add(r1);
             specStack.Children.Add(r2);
@@ -869,8 +870,8 @@ namespace NitroLiteCompanion
             _battIcon = UiHelpers.MakeIcon(ICON_BATTERY, "#4ADE80", 16, 1.8);
             _battIcon.Margin = new Thickness(0, 0, 8, 0);
             StackPanel battTitleStack = new StackPanel();
-            battTitleStack.Children.Add(new TextBlock { Text = "Battery Health", FontSize = 13, FontWeight = FontWeights.Bold, Foreground = UiHelpers.BrushHex("#F8FAFC") });
-            _battSubLbl = new TextBlock { Text = "กำลังตรวจสอบ...", FontSize = 11, Foreground = UiHelpers.BrushHex("#94A3B8") };
+            battTitleStack.Children.Add(new TextBlock { Text = L.T("batt_health"), FontSize = 13, FontWeight = FontWeights.Bold, Foreground = UiHelpers.BrushHex("#F8FAFC") });
+            _battSubLbl = new TextBlock { Text = L.T("batt_checking"), FontSize = 11, Foreground = UiHelpers.BrushHex("#94A3B8") };
             battTitleStack.Children.Add(_battSubLbl);
             battLeft.Children.Add(_battIcon);
             battLeft.Children.Add(battTitleStack);
@@ -911,8 +912,8 @@ namespace NitroLiteCompanion
             DockPanel.SetDock(_battToggle, Dock.Right);
 
             StackPanel protTxt = new StackPanel();
-            protTxt.Children.Add(new TextBlock { Text = "Battery Protection", FontSize = 12, FontWeight = FontWeights.SemiBold, Foreground = UiHelpers.BrushHex("#F8FAFC") });
-            _limitSubLbl = new TextBlock { Text = "จำกัดการชาร์จที่ 80%", FontSize = 11, Foreground = UiHelpers.BrushHex("#94A3B8") };
+            protTxt.Children.Add(new TextBlock { Text = L.T("batt_prot"), FontSize = 12, FontWeight = FontWeights.SemiBold, Foreground = UiHelpers.BrushHex("#F8FAFC") });
+            _limitSubLbl = new TextBlock { Text = L.T("batt_limit_off"), FontSize = 11, Foreground = UiHelpers.BrushHex("#94A3B8") };
             protTxt.Children.Add(_limitSubLbl);
 
             protRow.Children.Add(_battToggle);
@@ -935,8 +936,8 @@ namespace NitroLiteCompanion
             _gameIcon = UiHelpers.MakeIcon(ICON_GAMEPAD, "#4ADE80", 16, 1.8);
             _gameIcon.Margin = new Thickness(0, 0, 8, 0);
             StackPanel gcTitleStack = new StackPanel();
-            gcTitleStack.Children.Add(new TextBlock { Text = "Game Auto-Switch", FontSize = 13, FontWeight = FontWeights.Bold, Foreground = UiHelpers.BrushHex("#F8FAFC") });
-            _watcherSubLbl = new TextBlock { Text = "กำลังตรวจจับเกม", FontSize = 11, Foreground = UiHelpers.BrushHex("#94A3B8") };
+            gcTitleStack.Children.Add(new TextBlock { Text = L.T("game_auto"), FontSize = 13, FontWeight = FontWeights.Bold, Foreground = UiHelpers.BrushHex("#F8FAFC") });
+            _watcherSubLbl = new TextBlock { Text = L.T("game_watching"), FontSize = 11, Foreground = UiHelpers.BrushHex("#94A3B8") };
             gcTitleStack.Children.Add(_watcherSubLbl);
             gcLeft.Children.Add(_gameIcon);
             gcLeft.Children.Add(gcTitleStack);
@@ -948,7 +949,7 @@ namespace NitroLiteCompanion
             _overviewRulesPanel = new StackPanel { Margin = new Thickness(0, 0, 0, 6) };
             gcStack.Children.Add(_overviewRulesPanel);
 
-            Border addBtn = MakeOutlineButton("+ Add Game Profile");
+            Border addBtn = MakeOutlineButton(L.T("add_game"));
             addBtn.MouseLeftButtonUp += delegate { OnAddGame(); };
             gcStack.Children.Add(addBtn);
 
@@ -963,7 +964,7 @@ namespace NitroLiteCompanion
             StackPanel sp = new StackPanel();
             sp.Children.Add(new TextBlock
             {
-                Text = "Cooling & Custom CPU Limits",
+                Text = L.T("cooling_title"),
                 FontSize = 14,
                 FontWeight = FontWeights.Bold,
                 Foreground = UiHelpers.BrushHex("#F8FAFC"),
@@ -975,7 +976,7 @@ namespace NitroLiteCompanion
             StackPanel slStack = new StackPanel();
             slStack.Children.Add(new TextBlock
             {
-                Text = "ปรับแต่งเพดานความเร็ว CPU (Max CPU State)",
+                Text = L.T("cooling_sub_title"),
                 FontSize = 12,
                 FontWeight = FontWeights.Bold,
                 Foreground = UiHelpers.BrushHex("#F8FAFC"),
@@ -983,15 +984,15 @@ namespace NitroLiteCompanion
             });
             slStack.Children.Add(new TextBlock
             {
-                Text = "ลดเปอร์เซ็นต์ลงเพื่อลดความร้อนและเสียงพัดลมในแต่ละโหมด",
+                Text = L.T("cooling_sub_desc"),
                 FontSize = 11,
                 Foreground = UiHelpers.BrushHex("#94A3B8"),
                 Margin = new Thickness(0, 0, 0, 10)
             });
 
-            slStack.Children.Add(MakeCpuSliderRow("โหมด เงียบ (Quiet)", "#4ADE80", 40, 95, _cfg.SilentCpuPct, "silent"));
-            slStack.Children.Add(MakeCpuSliderRow("โหมด สมดุล (Balanced)", "#38BDF8", 50, 100, _cfg.BalancedCpuPct, "balanced"));
-            slStack.Children.Add(MakeCpuSliderRow("โหมด เกมหนัก (Gaming)", "#F87171", 70, 100, _cfg.GamingCpuPct, "gaming"));
+            slStack.Children.Add(MakeCpuSliderRow(L.T("mode_silent") + " (Quiet)", "#4ADE80", 40, 95, _cfg.SilentCpuPct, "silent"));
+            slStack.Children.Add(MakeCpuSliderRow(L.T("mode_balanced") + " (Balanced)", "#38BDF8", 50, 100, _cfg.BalancedCpuPct, "balanced"));
+            slStack.Children.Add(MakeCpuSliderRow(L.T("mode_gaming") + " (Gaming)", "#F87171", 70, 100, _cfg.GamingCpuPct, "gaming"));
 
             sliderCard.Child = slStack;
             sp.Children.Add(sliderCard);
@@ -999,10 +1000,10 @@ namespace NitroLiteCompanion
             // Silent Tips Card
             Border tipCard = MakeCard(14, 12);
             StackPanel tipStack = new StackPanel();
-            tipStack.Children.Add(new TextBlock { Text = "ทริกเสริมให้เครื่องเงียบที่สุด", FontSize = 12, FontWeight = FontWeights.Bold, Foreground = UiHelpers.BrushHex("#4ADE80"), Margin = new Thickness(0, 0, 0, 6) });
+            tipStack.Children.Add(new TextBlock { Text = L.T("cooling_tips_title"), FontSize = 12, FontWeight = FontWeights.Bold, Foreground = UiHelpers.BrushHex("#4ADE80"), Margin = new Thickness(0, 0, 0, 6) });
             tipStack.Children.Add(new TextBlock
             {
-                Text = "• กด Fn + F บนคีย์บอร์ดเพื่อเลือกโหมด Silent ของ BIOS ควบคู่กัน\n• ในแท็บ Games สามารถสลับให้ Roblox ใช้การ์ดจอ Intel UHD เพื่อปิดความร้อนจาก RTX 3050 ได้เลย",
+                Text = L.T("cooling_tips_body"),
                 FontSize = 11,
                 Foreground = UiHelpers.BrushHex("#CBD5E1"),
                 TextWrapping = TextWrapping.Wrap
@@ -1067,7 +1068,7 @@ namespace NitroLiteCompanion
             StackPanel sp = new StackPanel();
             sp.Children.Add(new TextBlock
             {
-                Text = "Game Profiles & GPU Switcher",
+                Text = L.T("games_title"),
                 FontSize = 14,
                 FontWeight = FontWeights.Bold,
                 Foreground = UiHelpers.BrushHex("#F8FAFC"),
@@ -1078,7 +1079,7 @@ namespace NitroLiteCompanion
             StackPanel ls = new StackPanel();
             ls.Children.Add(new TextBlock
             {
-                Text = "จัดการโปรไฟล์เกม: สลับโหมดความเงียบอัตโนมัติ + เลือกการ์ดจอให้แต่ละเกม (Intel UHD เงียบมาก / RTX 3050 แรงสุด)",
+                Text = L.T("games_desc"),
                 FontSize = 11,
                 Foreground = UiHelpers.BrushHex("#94A3B8"),
                 TextWrapping = TextWrapping.Wrap,
@@ -1095,7 +1096,7 @@ namespace NitroLiteCompanion
             };
             ls.Children.Add(sv);
 
-            Border addBtn = MakeOutlineButton("+ Add Game Profile");
+            Border addBtn = MakeOutlineButton(L.T("add_game"));
             addBtn.MouseLeftButtonUp += delegate { OnAddGame(); };
             ls.Children.Add(addBtn);
 
@@ -1109,12 +1110,45 @@ namespace NitroLiteCompanion
             StackPanel sp = new StackPanel();
             sp.Children.Add(new TextBlock
             {
-                Text = "Settings",
+                Text = L.T("settings_title"),
                 FontSize = 14,
                 FontWeight = FontWeights.Bold,
                 Foreground = UiHelpers.BrushHex("#F8FAFC"),
                 Margin = new Thickness(2, 0, 2, 10)
             });
+
+            // Language Card
+            Border langCard = MakeCard(14, 12);
+            StackPanel lc = new StackPanel();
+            lc.Children.Add(new TextBlock { Text = L.T("lang_title"), FontSize = 12, FontWeight = FontWeights.SemiBold, Foreground = UiHelpers.BrushHex("#F8FAFC") });
+            lc.Children.Add(new TextBlock { Text = L.T("lang_desc"), FontSize = 11, Foreground = UiHelpers.BrushHex("#94A3B8"), Margin = new Thickness(0, 1, 0, 8) });
+            System.Windows.Controls.ComboBox langCombo = new System.Windows.Controls.ComboBox { Padding = new Thickness(8, 5, 8, 5), FontSize = 12 };
+            int selIdx = 0;
+            for (int i = 0; i < L.LanguageOptions.Length; i++)
+            {
+                langCombo.Items.Add(new ComboBoxItem { Content = L.LanguageOptions[i].Value, Tag = L.LanguageOptions[i].Key });
+                if (string.Equals(L.LanguageOptions[i].Key, _cfg.Language, StringComparison.OrdinalIgnoreCase))
+                    selIdx = i;
+            }
+            langCombo.SelectedIndex = selIdx;
+            langCombo.SelectionChanged += delegate
+            {
+                ComboBoxItem item = langCombo.SelectedItem as ComboBoxItem;
+                if (item != null && item.Tag != null)
+                {
+                    string chosen = item.Tag.ToString();
+                    if (!string.Equals(_cfg.Language, chosen, StringComparison.OrdinalIgnoreCase))
+                    {
+                        _cfg.Language = chosen;
+                        ConfigManager.Save(_cfg);
+                        L.SetLanguage(chosen);
+                        RebuildAllForLanguage();
+                    }
+                }
+            };
+            lc.Children.Add(langCombo);
+            langCard.Child = lc;
+            sp.Children.Add(langCard);
 
             // Automation & Hotkeys Card
             Border autoCard = MakeCard(14, 12);
@@ -1134,8 +1168,8 @@ namespace NitroLiteCompanion
             };
             DockPanel.SetDock(_startupToggle, Dock.Right);
             StackPanel startTxt = new StackPanel();
-            startTxt.Children.Add(new TextBlock { Text = "เปิดอัตโนมัติตอนเปิดเครื่อง", FontSize = 12, FontWeight = FontWeights.SemiBold, Foreground = UiHelpers.BrushHex("#F8FAFC") });
-            startTxt.Children.Add(new TextBlock { Text = "พับเก็บลง Tray เอง • ไม่เด้งถาม UAC", FontSize = 11, Foreground = UiHelpers.BrushHex("#94A3B8") });
+            startTxt.Children.Add(new TextBlock { Text = L.T("startup_title"), FontSize = 12, FontWeight = FontWeights.SemiBold, Foreground = UiHelpers.BrushHex("#F8FAFC") });
+            startTxt.Children.Add(new TextBlock { Text = L.T("startup_desc"), FontSize = 11, Foreground = UiHelpers.BrushHex("#94A3B8") });
             startRow.Children.Add(_startupToggle);
             startRow.Children.Add(startTxt);
             ac.Children.Add(startRow);
@@ -1151,12 +1185,12 @@ namespace NitroLiteCompanion
                 _cfg.HotkeysEnabled = _hotkeyToggle.IsChecked;
                 ConfigManager.Save(_cfg);
                 UpdateHotkeysRegistration();
-                ShowToast(_cfg.HotkeysEnabled ? "เปิดคีย์ลัด Ctrl+Alt+1/2/3 แล้ว" : "ปิดคีย์ลัดแล้ว", false);
+                ShowToast(_cfg.HotkeysEnabled ? L.T("msg_hk_on") : L.T("msg_hk_off"), false);
             };
             DockPanel.SetDock(_hotkeyToggle, Dock.Right);
             StackPanel hkTxt = new StackPanel();
-            hkTxt.Children.Add(new TextBlock { Text = "คีย์ลัดสลับโหมดในเกม (Global Hotkey)", FontSize = 12, FontWeight = FontWeights.SemiBold, Foreground = UiHelpers.BrushHex("#F8FAFC") });
-            hkTxt.Children.Add(new TextBlock { Text = "Ctrl+Alt+1 เงียบ  •  2 สมดุล  •  3 เกมหนัก", FontSize = 11, Foreground = UiHelpers.BrushHex("#94A3B8") });
+            hkTxt.Children.Add(new TextBlock { Text = L.T("hotkey_title"), FontSize = 12, FontWeight = FontWeights.SemiBold, Foreground = UiHelpers.BrushHex("#F8FAFC") });
+            hkTxt.Children.Add(new TextBlock { Text = L.T("hotkey_desc"), FontSize = 11, Foreground = UiHelpers.BrushHex("#94A3B8") });
             hkRow.Children.Add(_hotkeyToggle);
             hkRow.Children.Add(hkTxt);
             ac.Children.Add(hkRow);
@@ -1167,7 +1201,7 @@ namespace NitroLiteCompanion
             // System Info Card
             Border infoCard = MakeCard(14, 12);
             StackPanel inf = new StackPanel();
-            inf.Children.Add(new TextBlock { Text = "Nitro Lite Companion v2.1", FontSize = 13, FontWeight = FontWeights.Bold, Foreground = UiHelpers.BrushHex("#F8FAFC") });
+            inf.Children.Add(new TextBlock { Text = "Nitro Lite Companion v2.2", FontSize = 13, FontWeight = FontWeights.Bold, Foreground = UiHelpers.BrushHex("#F8FAFC") });
             inf.Children.Add(new TextBlock
             {
                 Text = "Model: Acer Nitro NL16-71G\nWMI: AcerGamingFunction + BatteryControl\nEngine: Native .NET WPF (Zero Bloat)",
@@ -1181,7 +1215,7 @@ namespace NitroLiteCompanion
             // Actions Card
             Border actionsCard = MakeCard(14, 12);
             StackPanel act = new StackPanel();
-            Border hideBtn = MakeOutlineButton("พับเก็บลงมุมขวาล่าง (System Tray)");
+            Border hideBtn = MakeOutlineButton(L.T("hide_tray"));
             hideBtn.Margin = new Thickness(0, 0, 0, 8);
             hideBtn.MouseLeftButtonUp += delegate { Hide(); };
             act.Children.Add(hideBtn);
@@ -1196,7 +1230,7 @@ namespace NitroLiteCompanion
                 Cursor = System.Windows.Input.Cursors.Hand,
                 Child = new TextBlock
                 {
-                    Text = "ออกจากโปรแกรม (Exit)",
+                    Text = L.T("exit_app"),
                     FontSize = 12,
                     FontWeight = FontWeights.SemiBold,
                     Foreground = UiHelpers.BrushHex("#FCA5A5"),
@@ -1224,7 +1258,7 @@ namespace NitroLiteCompanion
 
             Grid g = new Grid();
             string[] tabKeys = { "overview", "cooling", "games", "settings" };
-            string[] tabNames = { "Overview", "Cooling", "Games", "Settings" };
+            string[] tabNames = { L.T("nav_overview"), L.T("nav_cooling"), L.T("nav_games"), L.T("nav_settings") };
             string[] tabIcons = { ICON_GRID, ICON_FAN, ICON_GAMEPAD, ICON_GEAR };
 
             for (int i = 0; i < 4; i++)
@@ -1322,22 +1356,43 @@ namespace NitroLiteCompanion
             _toastLbl.Visibility = string.IsNullOrEmpty(msg) ? Visibility.Collapsed : Visibility.Visible;
         }
 
+        private void RebuildAllForLanguage()
+        {
+            string prevTab = _activeTab;
+            _modeCards.Clear();
+            _modeIcons.Clear();
+            _modeLabels.Clear();
+            _tabViews.Clear();
+            _navIcons.Clear();
+            _navLabels.Clear();
+            BuildUi();
+            RebuildTrayMenu();
+            ApplyMode(_cfg.Mode, false, false);
+            SwitchTab(prevTab);
+            RefreshSensors();
+        }
+
+        private void RebuildTrayMenu()
+        {
+            if (_tray == null) return;
+            Forms.ContextMenuStrip menu = new Forms.ContextMenuStrip();
+            menu.Items.Add(L.T("tray_open"), null, delegate { TogglePopup(); });
+            menu.Items.Add(new Forms.ToolStripSeparator());
+            menu.Items.Add(L.T("mode_silent") + " (Ctrl+Alt+1)", null, delegate { ApplyMode("silent", true, true); });
+            menu.Items.Add(L.T("mode_balanced") + " (Ctrl+Alt+2)", null, delegate { ApplyMode("balanced", true, true); });
+            menu.Items.Add(L.T("mode_gaming") + " (Ctrl+Alt+3)", null, delegate { ApplyMode("gaming", true, true); });
+            menu.Items.Add(new Forms.ToolStripSeparator());
+            menu.Items.Add(L.T("tray_exit"), null, delegate { ExitApp(); });
+            _tray.ContextMenuStrip = menu;
+        }
+
         private void SetupTray()
         {
             _tray = new Forms.NotifyIcon();
             _tray.Visible = true;
             _tray.Text = "Nitro Lite Companion";
             UpdateTrayIcon(null, "#4ADE80");
-
-            Forms.ContextMenuStrip menu = new Forms.ContextMenuStrip();
-            menu.Items.Add("เปิด Nitro Lite Companion", null, delegate { TogglePopup(); });
-            menu.Items.Add(new Forms.ToolStripSeparator());
-            menu.Items.Add("โหมด เงียบ (Ctrl+Alt+1)", null, delegate { ApplyMode("silent", true, true); });
-            menu.Items.Add("โหมด สมดุล (Ctrl+Alt+2)", null, delegate { ApplyMode("balanced", true, true); });
-            menu.Items.Add("โหมด เกมหนัก (Ctrl+Alt+3)", null, delegate { ApplyMode("gaming", true, true); });
-            menu.Items.Add(new Forms.ToolStripSeparator());
-            menu.Items.Add("ออกจากโปรแกรม", null, delegate { ExitApp(); });
-            _tray.ContextMenuStrip = menu;
+            RebuildTrayMenu();
 
             _tray.MouseClick += delegate(object sender, Forms.MouseEventArgs e)
             {
@@ -1446,7 +1501,7 @@ namespace NitroLiteCompanion
             if (_startupToggle != null) _startupToggle.SetAccent(accent);
             if (_hotkeyToggle != null) _hotkeyToggle.SetAccent(accent);
 
-            _turboValLbl.Text = (prof.BoostMode == 0) ? "Disabled" : ((prof.BoostMode == 3) ? "Efficient" : "Aggressive");
+            _turboValLbl.Text = (prof.BoostMode == 0) ? L.T("turbo_off") : ((prof.BoostMode == 3) ? L.T("turbo_eff") : L.T("turbo_agg"));
             _maxCpuValLbl.Text = prof.MaxCpuPct + "%";
 
             foreach (KeyValuePair<string, Border> kv in _modeCards)
@@ -1491,14 +1546,14 @@ namespace NitroLiteCompanion
             if (b.Percent.HasValue)
             {
                 _battPctLbl.Text = b.Percent.Value + "%";
-                _battSubLbl.Text = b.PluggedIn ? "เสียบปลั๊กอยู่" : "กำลังใช้แบตเตอรี่";
+                _battSubLbl.Text = b.PluggedIn ? L.T("batt_plugged") : L.T("batt_on_batt");
                 double maxW = _battTrack.ActualWidth > 0 ? _battTrack.ActualWidth : 356;
                 _battFillBar.Width = maxW * (Math.Max(0, Math.Min(100, b.Percent.Value)) / 100.0);
             }
             else
             {
                 _battPctLbl.Text = "--%";
-                _battSubLbl.Text = "ไม่พบแบตเตอรี่";
+                _battSubLbl.Text = L.T("batt_none");
             }
 
             if (b.LimitSupported && b.Limit80Enabled.HasValue)
@@ -1506,13 +1561,13 @@ namespace NitroLiteCompanion
                 _battToggle.SetEnabledState(true);
                 _battToggle.IsChecked = b.Limit80Enabled.Value;
                 _limitSubLbl.Text = b.Limit80Enabled.Value
-                    ? "จำกัดการชาร์จที่ 80% (เปิดอยู่)"
-                    : "จำกัดการชาร์จที่ 80%";
+                    ? L.T("batt_limit_on")
+                    : L.T("batt_limit_off");
             }
             else
             {
                 _battToggle.SetEnabledState(false);
-                _limitSubLbl.Text = "ไม่พบการเชื่อมต่อ BatteryControl WMI";
+                _limitSubLbl.Text = L.T("batt_wmi_err");
             }
         }
 
@@ -1532,7 +1587,7 @@ namespace NitroLiteCompanion
             ConfigManager.Save(_cfg);
             if (!_cfg.AutoSwitch)
             {
-                _watcherSubLbl.Text = "ปิดการตรวจจับเกม";
+                _watcherSubLbl.Text = L.T("game_off");
                 _watcherSubLbl.Foreground = UiHelpers.BrushHex("#94A3B8");
             }
             else
@@ -1545,7 +1600,7 @@ namespace NitroLiteCompanion
         {
             if (!_cfg.AutoSwitch)
             {
-                _watcherSubLbl.Text = "ปิดการตรวจจับเกม";
+                _watcherSubLbl.Text = L.T("game_off");
                 _watcherSubLbl.Foreground = UiHelpers.BrushHex("#94A3B8");
                 return;
             }
@@ -1560,8 +1615,8 @@ namespace NitroLiteCompanion
                 PowerProfile p = PowerController.GetProfile(newMode, _cfg);
                 ShowToast(
                     !string.IsNullOrEmpty(banner)
-                        ? string.Format("Auto: {0} → {1}", banner, p.LabelTh)
-                        : string.Format("Auto: ปิดเกมแล้ว → คืนค่า {0}", p.LabelTh),
+                        ? L.F("msg_auto_switch", banner, p.LabelTh)
+                        : L.F("msg_auto_restore", p.LabelTh),
                     false
                 );
             }
@@ -1573,7 +1628,7 @@ namespace NitroLiteCompanion
             }
             else
             {
-                _watcherSubLbl.Text = "กำลังตรวจจับเกม";
+                _watcherSubLbl.Text = L.T("game_watching");
                 _watcherSubLbl.Foreground = UiHelpers.BrushHex("#94A3B8");
             }
         }
@@ -1656,7 +1711,7 @@ namespace NitroLiteCompanion
             {
                 _gamesTabRulesPanel.Children.Add(new TextBlock
                 {
-                    Text = "ยังไม่มีโปรไฟล์เกม",
+                    Text = L.T("no_games"),
                     FontSize = 11,
                     Foreground = UiHelpers.BrushHex("#64748B"),
                     Margin = new Thickness(2, 4, 2, 4)
@@ -1742,7 +1797,7 @@ namespace NitroLiteCompanion
                     gpuGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(5) });
                     gpuGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
 
-                    string[] gpuLabels = { "Auto", "Intel UHD (เงียบ)", "RTX 3050 (แรง)" };
+                    string[] gpuLabels = { L.T("gpu_auto"), L.T("gpu_igpu"), L.T("gpu_dgpu") };
                     string[] gpuColors = { "#94A3B8", "#4ADE80", "#F87171" };
                     for (int gIdx = 0; gIdx < 3; gIdx++)
                     {
@@ -1789,7 +1844,7 @@ namespace NitroLiteCompanion
                         Cursor = System.Windows.Input.Cursors.Hand,
                         Child = new TextBlock
                         {
-                            Text = "ระบุไฟล์ .exe เพื่อเลือกการ์ดจอ Intel UHD / RTX 3050",
+                            Text = L.T("pick_exe_gpu"),
                             FontSize = 10,
                             Foreground = UiHelpers.BrushHex("#94A3B8"),
                             HorizontalAlignment = System.Windows.HorizontalAlignment.Center
@@ -1837,7 +1892,7 @@ namespace NitroLiteCompanion
                     _cfg.GameRules.RemoveAt(index);
                     ConfigManager.Save(_cfg);
                     RebuildRulesLists();
-                    ShowToast("ลบโปรไฟล์เกมแล้ว", false);
+                    ShowToast(L.T("msg_deleted"), false);
                 }
             };
             return del;
@@ -1852,7 +1907,7 @@ namespace NitroLiteCompanion
                 _cfg.GameRules.Add(dlg.ResultRule);
                 ConfigManager.Save(_cfg);
                 RebuildRulesLists();
-                ShowToast("เพิ่ม " + dlg.ResultRule.Name + " แล้ว", false);
+                ShowToast(L.F("msg_added", dlg.ResultRule.Name), false);
             }
             _modalOpen = false;
             PositionNearTray();

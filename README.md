@@ -18,6 +18,7 @@ Zero bloatware, zero external runtime dependencies (~68 KB single `.exe`), built
   - `Ctrl + Alt + 2` → **Balanced (สมดุล)**
   - `Ctrl + Alt + 3` → **Gaming (เกมหนัก)**
 - **Start with Windows:** Optional Task Scheduler integration to launch minimized to System Tray at logon with Admin privileges (no UAC prompt on boot).
+- **Multi-Language Support:** Automatically matches your Windows language (supports **English, Thai, Chinese, Japanese, Korean, Vietnamese, Indonesian, Spanish, Russian**) or switch manually in **Settings**.
 
 ---
 

@@ -48,6 +48,9 @@ namespace NitroLiteCompanion
         [DataMember(Name = "gaming_cpu_pct")]
         public int GamingCpuPct { get; set; }
 
+        [DataMember(Name = "language")]
+        public string Language { get; set; }
+
         [DataMember(Name = "game_rules")]
         public List<GameRule> GameRules { get; set; }
 
@@ -60,6 +63,7 @@ namespace NitroLiteCompanion
             c.SilentCpuPct = 75;
             c.BalancedCpuPct = 95;
             c.GamingCpuPct = 100;
+            c.Language = "auto";
             c.GameRules = new List<GameRule>
             {
                 new GameRule
@@ -76,6 +80,7 @@ namespace NitroLiteCompanion
         public void EnsureDefaults()
         {
             if (string.IsNullOrEmpty(Mode)) Mode = "balanced";
+            if (string.IsNullOrEmpty(Language)) Language = "auto";
             if (SilentCpuPct < 30 || SilentCpuPct > 100) SilentCpuPct = 75;
             if (BalancedCpuPct < 30 || BalancedCpuPct > 100) BalancedCpuPct = 95;
             if (GamingCpuPct < 30 || GamingCpuPct > 100) GamingCpuPct = 100;
@@ -155,7 +160,7 @@ namespace NitroLiteCompanion
                 return new PowerProfile
                 {
                     Key = "silent",
-                    LabelTh = "เงียบ",
+                    LabelTh = L.T("mode_silent"),
                     ShortLabel = "Quiet",
                     AccentHex = "#4ADE80",
                     BoostMode = 0,
@@ -167,7 +172,7 @@ namespace NitroLiteCompanion
                 return new PowerProfile
                 {
                     Key = "gaming",
-                    LabelTh = "เกมหนัก",
+                    LabelTh = L.T("mode_gaming"),
                     ShortLabel = "Gaming",
                     AccentHex = "#F87171",
                     BoostMode = 2,
@@ -177,7 +182,7 @@ namespace NitroLiteCompanion
             return new PowerProfile
             {
                 Key = "balanced",
-                LabelTh = "สมดุล",
+                LabelTh = L.T("mode_balanced"),
                 ShortLabel = "Balanced",
                 AccentHex = "#38BDF8",
                 BoostMode = 3,
@@ -219,8 +224,8 @@ namespace NitroLiteCompanion
             ok &= RunProcessHidden("powercfg.exe", "/setactive SCHEME_CURRENT");
 
             message = ok
-                ? string.Format("เปลี่ยนเป็นโหมด {0} (Max CPU {1}%) แล้ว", p.LabelTh, p.MaxCpuPct)
-                : "ไม่สามารถปรับค่าพลังงานได้";
+                ? L.F("msg_mode_ok", p.LabelTh, p.MaxCpuPct)
+                : L.T("msg_mode_err");
             return ok;
         }
     }
@@ -271,8 +276,8 @@ namespace NitroLiteCompanion
                     if (p.ExitCode == 0)
                     {
                         message = enable
-                            ? "เปิดใช้งานอัตโนมัติตอนเปิดคอมแล้ว (ไม่ต้องกด UAC)"
-                            : "ปิดการเปิดอัตโนมัติตอนเปิดคอมแล้ว";
+                            ? L.T("msg_startup_on")
+                            : L.T("msg_startup_off");
                         return true;
                     }
                     message = "ตั้งค่า Startup ไม่สำเร็จ";
@@ -333,13 +338,13 @@ namespace NitroLiteCompanion
                     if (pref == 0)
                     {
                         key.DeleteValue(fullExePath, false);
-                        message = "ตั้งค่าการ์ดจอเป็น Auto แล้ว (มีผลเมื่อเปิดเกมใหม่)";
+                        message = L.T("msg_gpu_auto");
                     }
                     else
                     {
                         key.SetValue(fullExePath, string.Format("GpuPreference={0};", pref), RegistryValueKind.String);
-                        string gpuName = (pref == 1) ? "Intel UHD (เงียบ)" : "RTX 3050 (แรง)";
-                        message = string.Format("ตั้งการ์ดจอเป็น {0} แล้ว (เปิดเกมใหม่เพื่อใช้ผล)", gpuName);
+                        string gpuName = (pref == 1) ? L.T("gpu_igpu") : L.T("gpu_dgpu");
+                        message = L.F("msg_gpu_set", gpuName);
                     }
                     return true;
                 }
@@ -571,7 +576,7 @@ namespace NitroLiteCompanion
 
                 if (ret == 0)
                 {
-                    message = enable ? "เปิดจำกัดชาร์จ 80% แล้ว" : "ปิดจำกัดชาร์จ 80% (ชาร์จเต็ม 100%) แล้ว";
+                    message = enable ? L.T("msg_batt_on") : L.T("msg_batt_off");
                     return true;
                 }
                 message = string.Format("BIOS คืนค่ารหัส {0}", ret);
@@ -648,13 +653,13 @@ namespace NitroLiteCompanion
                     _activeName = displayName;
                     _manualOverride = false;
                     modeToApply = targetMode;
-                    bannerText = "ตรวจพบ " + displayName;
+                    bannerText = L.F("game_detected", displayName);
                     return;
                 }
 
                 bannerText = _manualOverride
-                    ? ("กำลังเล่น " + displayName + " (ปรับเอง)")
-                    : ("กำลังเล่น " + displayName);
+                    ? L.F("game_playing_manual", displayName)
+                    : L.F("game_playing", displayName);
                 return;
             }
 

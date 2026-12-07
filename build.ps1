@@ -18,6 +18,7 @@ $dir = $PSScriptRoot
     /r:"$fw\System.Windows.Forms.dll" `
     /r:"$fw\System.Drawing.dll" `
     /r:"$fw\System.Runtime.Serialization.dll" `
+    "$dir\Localization.cs" `
     "$dir\HardwareBackend.cs" `
     "$dir\MainWindow.cs" `
     "$dir\Program.cs"
