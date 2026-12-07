@@ -1,0 +1,12 @@
+# User-specific config (contains local file paths)
+config.json
+
+# Compiled binaries (distribute via GitHub Releases instead)
+*.exe
+*.pdb
+
+# IDE / OS clutter
+.vs/
+.vscode/
+Thumbs.db
+Desktop.ini
